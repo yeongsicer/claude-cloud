@@ -10,7 +10,7 @@ Claude Code에서 **Fable 5(지휘) → Opus(구현) → Haiku(잡무)** 티어 
 ```
 ├── CLAUDE.md                        # 지휘/위임 규칙 (모델이 읽는 운영 원칙)
 └── .claude/
-    ├── settings.json                # 훅 등록 (PreToolUse, UserPromptSubmit)
+    ├── settings.json                # 훅 등록 + 플러그인 마켓플레이스 (impeccable)
     ├── hooks/
     │   └── orchestration-gate.py    # 강제 게이트: 턴당 코드 파일 2개 초과 직접 수정 차단
     └── agents/
@@ -32,6 +32,13 @@ Claude Code에서 **Fable 5(지휘) → Opus(구현) → Haiku(잡무)** 티어 
 5. 턴 카운트는 훅 입력의 `prompt_id`가 바뀌면 자동 리셋된다.
    (`prompt_id`를 주지 않는 구버전 클라이언트를 위해 `UserPromptSubmit` 훅이
    `--reset`으로 한 번 더 지워준다.)
+
+## 플러그인 마켓플레이스
+
+`settings.json`의 `extraKnownMarketplaces`에 [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
+마켓플레이스가 등록되어 있고, `enabledPlugins`로 `impeccable@impeccable` 플러그인이
+기본 활성화된다. 프론트엔드 디자인 스킬 1개(커맨드 23개)와 안티패턴 감지를 제공한다.
+프로젝트 폴더를 신뢰(trust)하면 Claude Code가 설치를 자동으로 안내한다.
 
 ## 게이트 켜고 끄기
 
