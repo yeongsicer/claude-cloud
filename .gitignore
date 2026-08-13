@@ -1,0 +1,5 @@
+# 오케스트레이션 게이트 로컬 스위치 (로컬에서만 끄기)
+.claude/hooks/gate.disabled
+
+# Claude Code 개인 설정
+.claude/settings.local.json
