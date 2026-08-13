@@ -9,6 +9,7 @@ Claude Code에서 **Fable 5(지휘) → Opus(구현) → Haiku(잡무)** 티어 
 
 ```
 ├── CLAUDE.md                        # 지휘/위임 규칙 (모델이 읽는 운영 원칙)
+├── install.sh                       # 다른 프로젝트/로컬 전역(~/.claude) 설치 스크립트
 └── .claude/
     ├── settings.json                # 훅 등록 (PreToolUse, UserPromptSubmit)
     ├── hooks/
@@ -45,10 +46,24 @@ rm .claude/hooks/gate.disabled
 
 `gate.disabled`는 `.gitignore`에 들어 있어 로컬에서만 적용된다.
 
-## 다른 프로젝트에서 쓰기
+## 다른 프로젝트 / 로컬 전역에 적용하기
 
-`CLAUDE.md`와 `.claude/` 디렉토리를 해당 프로젝트 루트에 복사하면 그대로 동작한다.
-훅 경로는 `$CLAUDE_PROJECT_DIR` 기준이라 수정할 것이 없다.
+이 저장소를 클론한 뒤 `install.sh` 하나로 어디든 설치할 수 있다.
+
+```bash
+# 특정 프로젝트에 설치 (클라우드 세션에서 쓰는 방식)
+./install.sh /path/to/project
+
+# 로컬 머신 전역 설치 — ~/.claude/에 설치되어 모든 로컬 프로젝트에 적용
+./install.sh --user
+```
+
+- **프로젝트 설치**: 대상 저장소의 `.claude/`에 게이트·훅 설정·에이전트를 넣고,
+  기존 `CLAUDE.md`/`settings.json`이 있으면 덮어쓰지 않고 병합한다.
+- **전역 설치**: 가이드 원본 방식. `~/.claude/settings.json`에 훅을 등록하므로
+  로컬의 모든 프로젝트에서 게이트와 서브에이전트가 동작한다.
+- 몇 번을 재실행해도 항목이 중복되지 않는다 (멱등). 게이트 스크립트만
+  최신 버전으로 갱신되고, 나머지 기존 파일은 보존된다.
 
 ## 테스트
 
